@@ -4,6 +4,13 @@
   <div class="fila-1">
     @for (f of factura; track f.id) {
       <div class="cajas">
+        <button class="btn-eliminar" (click)="eliminarFactura(f.id)">
+          Eliminar Factura
+        </button>
+        <button class="btn-actualizar" (click)="actualizarFactura(f)">
+          🔄 Guardar Cambios
+        </button>
+        <br>
         <div class="titulo">
           <a routerLink="/formato-factura" 
              [state]="{ 
@@ -128,13 +135,6 @@
         </div>
         
         <img src="factu.jpg" alt="Factura"/>
-
-        <button class="btn-actualizar" (click)="actualizarFactura(f)">
-          🔄 Guardar Cambios
-        </button>
-        <button class="btn-eliminar" (click)="eliminarFactura(f.id)">
-          Eliminar Factura
-        </button>
       </div>
     } @empty {
       <div class="no-facturas">
