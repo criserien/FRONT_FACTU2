@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 export interface datosFactura2 {
@@ -16,13 +16,13 @@ export interface datosFactura2 {
 export interface datosFactura {
   id: number;
   producto: string;
-  cantidad: number; 
-  total: number; 
+  cantidad: number;
+  total: number;
   numero: number;
   dia: number;
   mes: number;
   anio: number;
-  cliente: string; 
+  cliente: string;
   direc_tel: string;
   total_mayor: number;
   terminado?: boolean;
@@ -93,13 +93,17 @@ export class CalendarioDiasFacturas3Component implements OnInit {
             f.terminado = false;
             f.pago = false;
           }
+
+          // 🔑 Normalizar detallesOpcionales para que siempre existan factura2..factura9
+          f.detallesOpcionales = this.normalizarDetalles(f.detallesOpcionales);
+
           return f;
         });
         console.log("Facturas cargadas con éxito desde BD2:", this.factura);
       },
       error: (error) => {
         console.error("Error al traer las facturas del día desde BD2:", error);
-        this.factura = []; 
+        this.factura = [];
       }
     });
   }
@@ -163,54 +167,59 @@ export class CalendarioDiasFacturas3Component implements OnInit {
   actualizarFactura(facturaAEditar: datosFactura) {
     const urlAPI = `${this.api}/facturas-db2/${facturaAEditar.id}`;
 
+    // Aseguramos que detallesOpcionales esté normalizado antes de leerlo
+    const detalles = this.normalizarDetalles(facturaAEditar.detallesOpcionales);
+
     const body = {
       ...facturaAEditar,
-      producto2: facturaAEditar.detallesOpcionales?.factura2?.producto || null,
-      cantidad2: facturaAEditar.detallesOpcionales?.factura2?.cantidad || 0,
-      total2: facturaAEditar.detallesOpcionales?.factura2?.total || 0,
-      total_mayor2: facturaAEditar.detallesOpcionales?.factura2?.total_mayor || 0,
+      detallesOpcionales: detalles,
 
-      producto3: facturaAEditar.detallesOpcionales?.factura3?.producto || null,
-      cantidad3: facturaAEditar.detallesOpcionales?.factura3?.cantidad || 0,
-      total3: facturaAEditar.detallesOpcionales?.factura3?.total || 0,
-      total_mayor3: facturaAEditar.detallesOpcionales?.factura3?.total_mayor || 0,
+      producto2: detalles.factura2?.producto ?? '',
+      cantidad2: detalles.factura2?.cantidad ?? 0,
+      total2: detalles.factura2?.total ?? 0,
+      total_mayor2: detalles.factura2?.total_mayor ?? 0,
 
-      producto4: facturaAEditar.detallesOpcionales?.factura4?.producto || null,
-      cantidad4: facturaAEditar.detallesOpcionales?.factura4?.cantidad || 0,
-      total4: facturaAEditar.detallesOpcionales?.factura4?.total || 0,
-      total_mayor4: facturaAEditar.detallesOpcionales?.factura4?.total_mayor || 0,
+      producto3: detalles.factura3?.producto ?? '',
+      cantidad3: detalles.factura3?.cantidad ?? 0,
+      total3: detalles.factura3?.total ?? 0,
+      total_mayor3: detalles.factura3?.total_mayor ?? 0,
 
-      producto5: facturaAEditar.detallesOpcionales?.factura5?.producto || null,
-      cantidad5: facturaAEditar.detallesOpcionales?.factura5?.cantidad || 0,
-      total5: facturaAEditar.detallesOpcionales?.factura5?.total || 0,
-      total_mayor5: facturaAEditar.detallesOpcionales?.factura5?.total_mayor || 0,
+      producto4: detalles.factura4?.producto ?? '',
+      cantidad4: detalles.factura4?.cantidad ?? 0,
+      total4: detalles.factura4?.total ?? 0,
+      total_mayor4: detalles.factura4?.total_mayor ?? 0,
 
-      producto6: facturaAEditar.detallesOpcionales?.factura6?.producto || null,
-      cantidad6: facturaAEditar.detallesOpcionales?.factura6?.cantidad || 0,
-      total6: facturaAEditar.detallesOpcionales?.factura6?.total || 0,
-      total_mayor6: facturaAEditar.detallesOpcionales?.factura6?.total_mayor || 0,
+      producto5: detalles.factura5?.producto ?? '',
+      cantidad5: detalles.factura5?.cantidad ?? 0,
+      total5: detalles.factura5?.total ?? 0,
+      total_mayor5: detalles.factura5?.total_mayor ?? 0,
 
-      producto7: facturaAEditar.detallesOpcionales?.factura7?.producto || null,
-      cantidad7: facturaAEditar.detallesOpcionales?.factura7?.cantidad || 0,
-      total7: facturaAEditar.detallesOpcionales?.factura7?.total || 0,
-      total_mayor7: facturaAEditar.detallesOpcionales?.factura7?.total_mayor || 0,
+      producto6: detalles.factura6?.producto ?? '',
+      cantidad6: detalles.factura6?.cantidad ?? 0,
+      total6: detalles.factura6?.total ?? 0,
+      total_mayor6: detalles.factura6?.total_mayor ?? 0,
 
-      producto8: facturaAEditar.detallesOpcionales?.factura8?.producto || null,
-      cantidad8: facturaAEditar.detallesOpcionales?.factura8?.cantidad || 0,
-      total8: facturaAEditar.detallesOpcionales?.factura8?.total || 0,
-      total_mayor8: facturaAEditar.detallesOpcionales?.factura8?.total_mayor || 0,
+      producto7: detalles.factura7?.producto ?? '',
+      cantidad7: detalles.factura7?.cantidad ?? 0,
+      total7: detalles.factura7?.total ?? 0,
+      total_mayor7: detalles.factura7?.total_mayor ?? 0,
 
-      producto9: facturaAEditar.detallesOpcionales?.factura9?.producto || null,
-      cantidad9: facturaAEditar.detallesOpcionales?.factura9?.cantidad || 0,
-      total9: facturaAEditar.detallesOpcionales?.factura9?.total || 0,
-      total_mayor9: facturaAEditar.detallesOpcionales?.factura9?.total_mayor || 0,
+      producto8: detalles.factura8?.producto ?? '',
+      cantidad8: detalles.factura8?.cantidad ?? 0,
+      total8: detalles.factura8?.total ?? 0,
+      total_mayor8: detalles.factura8?.total_mayor ?? 0,
+
+      producto9: detalles.factura9?.producto ?? '',
+      cantidad9: detalles.factura9?.cantidad ?? 0,
+      total9: detalles.factura9?.total ?? 0,
+      total_mayor9: detalles.factura9?.total_mayor ?? 0,
     };
 
     this.http.put(urlAPI, body).subscribe({
       next: (res: any) => {
         console.log('Sincronizado con BD2:', res.message);
         alert(`¡Factura N° ${facturaAEditar.numero} guardada con éxito en BD2!`);
-        this.cargarDatosDelDia(); 
+        this.cargarDatosDelDia();
       },
       error: (err) => {
         console.error('Error al actualizar en BD2:', err);
@@ -245,5 +254,29 @@ export class CalendarioDiasFacturas3Component implements OnInit {
 
   get totalFacturasArray(): number[] {
     return Array.from({ length: this.totalFacturas }, (_, i) => i + 1);
+  }
+
+  // ===== Helper nuevo: normaliza detallesOpcionales =====
+  private normalizarDetalles(
+    d: datosFactura['detallesOpcionales']
+  ): NonNullable<datosFactura['detallesOpcionales']> {
+    const vacio = (): datosFactura2 => ({
+      id: 0,
+      producto: '',
+      cantidad: 0,
+      total: 0,
+      total_mayor: 0
+    });
+
+    return {
+      factura2: d?.factura2 ?? vacio(),
+      factura3: d?.factura3 ?? vacio(),
+      factura4: d?.factura4 ?? vacio(),
+      factura5: d?.factura5 ?? vacio(),
+      factura6: d?.factura6 ?? vacio(),
+      factura7: d?.factura7 ?? vacio(),
+      factura8: d?.factura8 ?? vacio(),
+      factura9: d?.factura9 ?? vacio(),
+    };
   }
 }
